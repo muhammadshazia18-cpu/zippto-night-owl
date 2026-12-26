@@ -1,0 +1,4 @@
+is_post_launch,daypart,orders,gross_gmv,aov_gmv,cm_per_order,total_cm
+False,Day,143255,82627400.76,576.79,97.48,13964103.66
+True,Day,144383,83063651.18,575.3,97.17,14030313.76
+True,Night,29343,13940154.26,475.08,-21.52,-631513.43

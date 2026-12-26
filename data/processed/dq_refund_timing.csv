@@ -1,0 +1,4 @@
+order_daypart,refund_ts_daypart,refund_rows,refund_gmv
+Day,Day,2861,997208.49
+Day,Night,1459,506574.26
+Night,Day,1357,378998.28

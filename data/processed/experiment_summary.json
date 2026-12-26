@@ -1,0 +1,258 @@
+{
+  "sample_sizes": {
+    "free_delivery": 21098,
+    "control": 20902,
+    "total": 42000
+  },
+  "srm_check": {
+    "chi2": 0.9147,
+    "p_value": 0.3389,
+    "passed": true
+  },
+  "city_balance": {
+    "chi2": 2.4062,
+    "p_value": 0.4925,
+    "passed": true
+  },
+  "pre_period_balance": [
+    {
+      "metric": "Account Tenure (days)",
+      "free_delivery": 253.6172,
+      "control": 256.5688,
+      "diff": -2.9516,
+      "pct_diff": -1.15,
+      "p_value": 0.0088,
+      "balanced": false
+    },
+    {
+      "metric": "Pre-Launch Orders / User",
+      "free_delivery": 3.4076,
+      "control": 3.4141,
+      "diff": -0.0065,
+      "pct_diff": -0.19,
+      "p_value": 0.8257,
+      "balanced": true
+    },
+    {
+      "metric": "Pre-Launch GMV / User (INR)",
+      "free_delivery": 1961.7794,
+      "control": 1972.9106,
+      "diff": -11.1312,
+      "pct_diff": -0.56,
+      "p_value": 0.5337,
+      "balanced": true
+    },
+    {
+      "metric": "Pre-Launch CM / User (INR)",
+      "free_delivery": 331.3982,
+      "control": 333.5692,
+      "diff": -2.171,
+      "pct_diff": -0.65,
+      "p_value": 0.4845,
+      "balanced": true
+    }
+  ],
+  "user_level_metrics": [
+    {
+      "metric": "Night Conversion Rate (% users with >=1 night order)",
+      "free_delivery": 21.528,
+      "control": 21.175,
+      "abs_lift": 0.353,
+      "pct_lift": 1.67,
+      "ci_low": -0.431,
+      "ci_high": 1.137,
+      "t_stat": 0.883,
+      "p_value": 0.3772794577213896,
+      "significant_95": false
+    },
+    {
+      "metric": "Night Orders per Assigned User (All Users)",
+      "free_delivery": 0.7467,
+      "control": 0.6501,
+      "abs_lift": 0.0966,
+      "pct_lift": 14.85,
+      "ci_low": 0.067,
+      "ci_high": 0.1262,
+      "t_stat": 6.391,
+      "p_value": 1.6609750493178335e-10,
+      "significant_95": true
+    },
+    {
+      "metric": "Night Frequency (Orders per Night Buyer)",
+      "free_delivery": 3.4685,
+      "control": 3.0703,
+      "abs_lift": 0.3982,
+      "pct_lift": 12.97,
+      "ci_low": 0.3291,
+      "ci_high": 0.4674,
+      "t_stat": 11.296,
+      "p_value": 2.171146144308199e-29,
+      "significant_95": true
+    },
+    {
+      "metric": "Night GMV per Assigned User (INR)",
+      "free_delivery": 355.0855,
+      "control": 308.5141,
+      "abs_lift": 46.5714,
+      "pct_lift": 15.1,
+      "ci_low": 32.0306,
+      "ci_high": 61.1122,
+      "t_stat": 6.278,
+      "p_value": 3.4732845146971745e-10,
+      "significant_95": true
+    },
+    {
+      "metric": "Night Contribution Margin per Assigned User (INR)",
+      "free_delivery": -24.5768,
+      "control": -5.4058,
+      "abs_lift": -19.1711,
+      "pct_lift": 354.64,
+      "ci_low": -20.5,
+      "ci_high": -17.8421,
+      "t_stat": -28.275,
+      "p_value": 4.880992627371461e-174,
+      "significant_95": true
+    },
+    {
+      "metric": "Night Variable CM (excl. fixed store cost) / User (INR)",
+      "free_delivery": 27.8211,
+      "control": 40.2984,
+      "abs_lift": -12.4774,
+      "pct_lift": -30.96,
+      "ci_low": -14.1554,
+      "ci_high": -10.7993,
+      "t_stat": -14.574,
+      "p_value": 5.502783936402812e-48,
+      "significant_95": true
+    },
+    {
+      "metric": "Day Orders per Assigned User (Halo / Cannibalization)",
+      "free_delivery": 3.4539,
+      "control": 3.4213,
+      "abs_lift": 0.0326,
+      "pct_lift": 0.95,
+      "ci_low": -0.026,
+      "ci_high": 0.0912,
+      "t_stat": 1.091,
+      "p_value": 0.2751700305902763,
+      "significant_95": false
+    },
+    {
+      "metric": "Day GMV per Assigned User (INR)",
+      "free_delivery": 1991.3397,
+      "control": 1963.9444,
+      "abs_lift": 27.3953,
+      "pct_lift": 1.39,
+      "ci_low": -7.6892,
+      "ci_high": 62.4798,
+      "t_stat": 1.53,
+      "p_value": 0.12591138747596065,
+      "significant_95": false
+    },
+    {
+      "metric": "Total Orders per Assigned User (Night + Day)",
+      "free_delivery": 4.2006,
+      "control": 4.0714,
+      "abs_lift": 0.1292,
+      "pct_lift": 3.17,
+      "ci_low": 0.0635,
+      "ci_high": 0.1949,
+      "t_stat": 3.856,
+      "p_value": 0.00011548372926808859,
+      "significant_95": true
+    },
+    {
+      "metric": "Total CM per Assigned User (Night + Day, INR)",
+      "free_delivery": 311.9727,
+      "control": 326.1314,
+      "abs_lift": -14.1587,
+      "pct_lift": -4.34,
+      "ci_low": -20.3886,
+      "ci_high": -7.9288,
+      "t_stat": -4.455,
+      "p_value": 8.427710265103089e-06,
+      "significant_95": true
+    }
+  ],
+  "order_level_metrics": [
+    {
+      "metric": "Night Order AOV (GMV, INR)*",
+      "free_delivery": 475.5359,
+      "control": 474.5427,
+      "abs_lift": 0.9932,
+      "pct_lift": 0.21,
+      "ci_low": -4.1892,
+      "ci_high": 6.1756,
+      "t_stat": 0.376,
+      "p_value": 0.7071809123366386,
+      "significant_95": false
+    },
+    {
+      "metric": "Night Order Delivery Fee (INR)*",
+      "free_delivery": 0.0,
+      "control": 25.0,
+      "abs_lift": -25.0,
+      "pct_lift": -100.0,
+      "ci_low": -25.0,
+      "ci_high": -25.0,
+      "t_stat": -Infinity,
+      "p_value": 0.0,
+      "significant_95": true
+    },
+    {
+      "metric": "Night Order CM (INR, incl. store cost)*",
+      "free_delivery": -32.9137,
+      "control": -8.3149,
+      "abs_lift": -24.5987,
+      "pct_lift": 295.84,
+      "ci_low": -25.8884,
+      "ci_high": -23.3091,
+      "t_stat": -37.386,
+      "p_value": 9.307166993743073e-299,
+      "significant_95": true
+    },
+    {
+      "metric": "Night Order Variable CM (INR, excl. store cost)*",
+      "free_delivery": 37.2584,
+      "control": 61.9853,
+      "abs_lift": -24.7269,
+      "pct_lift": -39.89,
+      "ci_low": -25.8627,
+      "ci_high": -23.5911,
+      "t_stat": -42.671,
+      "p_value": 0.0,
+      "significant_95": true
+    },
+    {
+      "metric": "Night Order On-Time Rate*",
+      "free_delivery": 0.8036,
+      "control": 0.8026,
+      "abs_lift": 0.001,
+      "pct_lift": 0.13,
+      "ci_low": -0.0081,
+      "ci_high": 0.0102,
+      "t_stat": 0.224,
+      "p_value": 0.8224998229368419,
+      "significant_95": false
+    }
+  ],
+  "night_repeat_by_group": {
+    "free_delivery_pct": 88.11,
+    "control_pct": 83.26,
+    "diff_pp": 4.85,
+    "z_stat": 6.566,
+    "p_value": 5.153593798879519e-11
+  },
+  "fee_compliance": [
+    {
+      "experiment_group": "control",
+      "delivery_fee": 25.0,
+      "orders": 13589
+    },
+    {
+      "experiment_group": "free_delivery",
+      "delivery_fee": 0.0,
+      "orders": 15754
+    }
+  ]
+}

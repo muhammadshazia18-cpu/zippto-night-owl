@@ -1,0 +1,9 @@
+# Raw & large local binaries (keep repo lightweight for GitHub & Streamlit Cloud)
+data/raw/
+data/zippto_night_owl_v1.1.zip
+data/zippto.duckdb
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+.DS_Store

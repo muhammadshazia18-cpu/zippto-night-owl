@@ -1,0 +1,5 @@
+model,backtest_mape_pct,backtest_rmse
+"ETS (Damped Trend, Additive Seasonal)",3.12,20.3
+"ETS (No Trend, Additive Seasonal)",3.14,21.7
+Seasonal Naive (Lag 7),3.91,27.3
+"Holt-Winters (Linear Trend, Additive Seasonal)",4.61,26.7

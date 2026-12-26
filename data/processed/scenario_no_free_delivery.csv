@@ -1,0 +1,5 @@
+city,ctrl_orders,aov,avg_fee,avg_net_rev,var_cm_per_order,breakeven_orders_per_store_night,projected_orders_per_store_night_all_ctrl,projected_cm_per_order_no_waiver,projected_8w_cm_no_waiver
+Bengaluru,4731,473.65,25.0,126.83,61.83,37.2,42.2,7.38,69841.94
+Mumbai,4067,474.24,25.0,126.93,61.93,37.1,36.3,-1.41,-11442.3
+Hyderabad,2406,480.8,25.0,128.28,63.28,36.3,21.5,-43.79,-210707.88
+Gurugram,2385,470.52,25.0,126.08,61.08,37.7,21.3,-46.93,-223855.78

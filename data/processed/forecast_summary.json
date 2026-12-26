@@ -1,0 +1,15 @@
+{
+  "champion_model": "ETS (Damped Trend, Additive Seasonal)",
+  "backtest_window": "Last 14 days (2026-11-09 to 2026-11-22)",
+  "champion_mape_pct": 3.12,
+  "champion_rmse": 20.3,
+  "hw_linear_mape_pct": 4.61,
+  "seasonal_naive_mape_pct": 3.91,
+  "total_4w_forecast_orders": 14157,
+  "total_4w_ci95_low": 12684,
+  "total_4w_ci95_high": 15630,
+  "avg_daily_forecast": 505.6,
+  "avg_daily_last_2w": 507.5,
+  "avg_daily_hw_w4": 468.7,
+  "why_selected": "Avoids over-extrapolating the Week 1-2 free-delivery novelty spike downward into Weeks 9-12."
+}

@@ -1,0 +1,94 @@
+{
+  "night_users_count": 8968,
+  "non_night_users_count": 33032,
+  "naive_comparison": {
+    "metric": "Post-Launch Day Orders (Naive)",
+    "free_delivery": 3.4391,
+    "control": 3.4373,
+    "abs_lift": 0.0018,
+    "pct_lift": 0.05,
+    "ci_low": -0.0694,
+    "ci_high": 0.0731,
+    "t_stat": 0.05,
+    "p_value": 0.9602110190431956,
+    "significant_95": false
+  },
+  "pre_period_baseline": {
+    "metric": "Pre-Launch Day Orders (Selection Bias Check)",
+    "free_delivery": 3.4539,
+    "control": 3.3991,
+    "abs_lift": 0.0548,
+    "pct_lift": 1.61,
+    "ci_low": -0.0162,
+    "ci_high": 0.1258,
+    "t_stat": 1.513,
+    "p_value": 0.13017930176960812,
+    "significant_95": false
+  },
+  "did_day_orders": {
+    "metric": "DiD: Change in Day Orders (Post - Pre)",
+    "free_delivery": -0.0148,
+    "control": 0.0382,
+    "abs_lift": -0.053,
+    "pct_lift": -138.85,
+    "ci_low": -0.1141,
+    "ci_high": 0.0081,
+    "t_stat": -1.701,
+    "p_value": 0.08889780166648435,
+    "significant_95": false
+  },
+  "did_day_gmv": {
+    "metric": "DiD: Change in Day GMV (Post - Pre, INR)",
+    "free_delivery": -14.5342,
+    "control": 17.1529,
+    "abs_lift": -31.6871,
+    "pct_lift": -184.73,
+    "ci_low": -70.5732,
+    "ci_high": 7.1991,
+    "t_stat": -1.597,
+    "p_value": 0.1102327268951377,
+    "significant_95": false
+  },
+  "causal_itt_day_orders": {
+    "metric": "Causal ITT: Day Orders (Free Del vs Control)",
+    "free_delivery": 3.4539,
+    "control": 3.4213,
+    "abs_lift": 0.0326,
+    "pct_lift": 0.95,
+    "ci_low": -0.026,
+    "ci_high": 0.0912,
+    "t_stat": 1.091,
+    "p_value": 0.2751700305902763,
+    "significant_95": false
+  },
+  "causal_itt_did_day_orders": {
+    "metric": "Causal ITT DiD: Day Order Change (Free Del vs Control)",
+    "free_delivery": 0.0464,
+    "control": 0.0072,
+    "abs_lift": 0.0392,
+    "pct_lift": 545.94,
+    "ci_low": -0.0109,
+    "ci_high": 0.0893,
+    "t_stat": 1.533,
+    "p_value": 0.12516505201197395,
+    "significant_95": false
+  },
+  "pre_post_day_summary": [
+    {
+      "group": "Night Users",
+      "pre_day_orders": 3.454,
+      "post_day_orders": 3.439,
+      "delta": -0.015,
+      "pre_day_gmv": 1991.08,
+      "post_day_gmv": 1976.54
+    },
+    {
+      "group": "Non-Night Users",
+      "pre_day_orders": 3.399,
+      "post_day_orders": 3.437,
+      "delta": 0.038,
+      "pre_day_gmv": 1960.87,
+      "post_day_gmv": 1978.02
+    }
+  ]
+}

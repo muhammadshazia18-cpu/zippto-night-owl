@@ -1,0 +1,5 @@
+daypart,promo_code,orders,aov,avg_discount,avg_fee,cm_per_order,total_cm
+Night,NONE,24026,475.68,0.0,11.56,-19.0,-456540.75
+Night,NIGHT15,5317,472.33,59.82,11.66,-32.91,-174972.68
+Day,NONE,118551,575.46,0.0,15.0,99.79,11830015.51
+Day,SAVE15,25832,574.57,65.54,15.0,85.18,2200298.25

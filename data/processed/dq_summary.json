@@ -1,0 +1,20 @@
+{
+  "raw_rows": 340249,
+  "unique_order_ids": 336547,
+  "duplicate_rows_removed": 3702,
+  "utc_raw_rows": 102224,
+  "utc_dedup_rows": 100367,
+  "city_nonstandard_raw_rows": 102359,
+  "test_orders_unique": 900,
+  "test_orders_raw": 917,
+  "refund_rows_unique": 10005,
+  "refund_rows_raw": 10128,
+  "cancelled_orders_unique": 8661,
+  "cancelled_orders_raw": 8793,
+  "clean_delivered_all_16w": 316981,
+  "clean_delivered_post_launch": 173726,
+  "clean_night_orders": 29343,
+  "clean_day_orders": 144383,
+  "exact_full_row_duplicates": 1133,
+  "cross_system_duplicates": 2569
+}
