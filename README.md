@@ -9,8 +9,8 @@
 ---
 
 ## Links & Deliverables
-- **Live Interactive Dashboard (Streamlit, no login):** *(Add your Streamlit Community Cloud URL after deploying `app.py`)*
-- **Report & 1-Page CFO Memo (PDF):** [`reports/Zippto_Night_Owl_Report.pdf`](reports/Zippto_Night_Owl_Report.pdf)
+- **Live Interactive Dashboard (Streamlit, no login):** [https://zippto-night-owl-f822hczdzng5w2mhqckgzc.streamlit.app/](https://zippto-night-owl-f822hczdzng5w2mhqckgzc.streamlit.app/)
+- **Report & 1-Page CFO Memo (PDF):** [reports/Zippto_Night_Owl_Report.pdf](https://github.com/muhammadshazia18-cpu/zippto-night-owl/blob/main/reports/Zippto_Night_Owl_Report.pdf)
 - **SQL Queries (DuckDB):**
   - [`sql/01_clean_tables.sql`](sql/01_clean_tables.sql) — full cleaning, UTC→IST normalization, dedup & store-night spine
   - [`sql/02_answer_12_questions.sql`](sql/02_answer_12_questions.sql) — exact SQL for Q1–Q12

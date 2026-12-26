@@ -5,15 +5,27 @@ Output: reports/Zippto_Night_Owl_Report.pdf
 
 import json
 import os
+import matplotlib
 import pandas as pd
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT, TA_JUSTIFY
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm, inch
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
-    Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    Image, KeepTogether, PageBreak, Paragraph, Preformatted, SimpleDocTemplate, Spacer, Table, TableStyle
 )
+
+# Register Unicode TrueType fonts (renders ₹, →, −, χ², Δ, ≥, ≤ crisply with zero missing glyphs)
+_TTF_DIR = os.path.join(os.path.dirname(matplotlib.__file__), "mpl-data", "fonts", "ttf")
+pdfmetrics.registerFont(TTFont("DejaVu", os.path.join(_TTF_DIR, "DejaVuSans.ttf")))
+pdfmetrics.registerFont(TTFont("DejaVu-Bold", os.path.join(_TTF_DIR, "DejaVuSans-Bold.ttf")))
+pdfmetrics.registerFont(TTFont("DejaVu-Italic", os.path.join(_TTF_DIR, "DejaVuSans-Oblique.ttf")))
+pdfmetrics.registerFont(TTFont("DejaVu-BoldItalic", os.path.join(_TTF_DIR, "DejaVuSans-BoldOblique.ttf")))
+pdfmetrics.registerFontFamily("DejaVu", normal="DejaVu", bold="DejaVu-Bold", italic="DejaVu-Italic", boldItalic="DejaVu-BoldItalic")
+pdfmetrics.registerFont(TTFont("DejaVuMono", os.path.join(_TTF_DIR, "DejaVuSansMono.ttf")))
 
 BASE_DIR = r"C:\Users\Muhammad Shazia\.gemini\antigravity\scratch\zippto-night-owl"
 OUT_DIR = os.path.join(BASE_DIR, "data", "processed")
@@ -52,21 +64,22 @@ dq_tz = pd.read_csv(os.path.join(OUT_DIR, "dq_tz_flips.csv"))
 fc_comp = pd.read_csv(os.path.join(OUT_DIR, "forecast_model_comparison.csv"))
 fc_city = pd.read_csv(os.path.join(OUT_DIR, "forecast_city_4w.csv"))
 
-# Styles
+# Styles (DejaVu Unicode TTF)
 styles = getSampleStyleSheet()
-s_title = ParagraphStyle("TitleX", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=18, leading=22, textColor=colors.white, alignment=TA_LEFT)
-s_sub = ParagraphStyle("SubX", parent=styles["Normal"], fontName="Helvetica", fontSize=9.2, leading=12.5, textColor=colors.HexColor("#CBD5E1"))
-s_h1 = ParagraphStyle("H1X", parent=styles["Heading1"], fontName="Helvetica-Bold", fontSize=12.2, leading=14.5, textColor=NAVY, spaceBefore=6, spaceAfter=3)
-s_h2 = ParagraphStyle("H2X", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=9.6, leading=12, textColor=BLUE, spaceBefore=5, spaceAfter=2.5)
-s_body = ParagraphStyle("BodyX", parent=styles["Normal"], fontName="Helvetica", fontSize=8.0, leading=10.8, textColor=NAVY, spaceAfter=3)
-s_small = ParagraphStyle("SmallX", parent=styles["Normal"], fontName="Helvetica", fontSize=7.2, leading=9.5, textColor=SLATE, spaceAfter=2)
-s_kpi_val = ParagraphStyle("KPIVal", fontName="Helvetica-Bold", fontSize=13, leading=15, textColor=NAVY, alignment=TA_CENTER)
-s_kpi_lbl = ParagraphStyle("KPILbl", fontName="Helvetica-Bold", fontSize=6.8, leading=9, textColor=SLATE, alignment=TA_CENTER)
-s_memo_hdr = ParagraphStyle("MemoHdr", fontName="Helvetica-Bold", fontSize=14.5, leading=17, textColor=colors.white)
-s_memo_meta = ParagraphStyle("MemoMeta", fontName="Helvetica", fontSize=8.0, leading=10.8, textColor=colors.HexColor("#E2E8F0"))
-s_callout = ParagraphStyle("CalloutX", fontName="Helvetica", fontSize=8.5, leading=11.8, textColor=NAVY)
-s_td = ParagraphStyle("TDX", fontName="Helvetica", fontSize=7.4, leading=9.3, textColor=NAVY)
-s_th = ParagraphStyle("THX", fontName="Helvetica-Bold", fontSize=7.4, leading=9.3, textColor=colors.white)
+s_title = ParagraphStyle("TitleX", parent=styles["Title"], fontName="DejaVu-Bold", fontSize=16.5, leading=20, textColor=colors.white, alignment=TA_LEFT)
+s_sub = ParagraphStyle("SubX", parent=styles["Normal"], fontName="DejaVu", fontSize=8.5, leading=11.5, textColor=colors.HexColor("#CBD5E1"))
+s_h1 = ParagraphStyle("H1X", parent=styles["Heading1"], fontName="DejaVu-Bold", fontSize=11.6, leading=14, textColor=NAVY, spaceBefore=5, spaceAfter=3)
+s_h2 = ParagraphStyle("H2X", parent=styles["Heading2"], fontName="DejaVu-Bold", fontSize=9.0, leading=11.2, textColor=BLUE, spaceBefore=4.5, spaceAfter=2)
+s_body = ParagraphStyle("BodyX", parent=styles["Normal"], fontName="DejaVu", fontSize=7.4, leading=10.1, textColor=NAVY, spaceAfter=2.5)
+s_small = ParagraphStyle("SmallX", parent=styles["Normal"], fontName="DejaVu", fontSize=6.8, leading=9.0, textColor=SLATE, spaceAfter=2)
+s_kpi_val = ParagraphStyle("KPIVal", fontName="DejaVu-Bold", fontSize=11.5, leading=13.5, textColor=NAVY, alignment=TA_CENTER)
+s_kpi_lbl = ParagraphStyle("KPILbl", fontName="DejaVu-Bold", fontSize=6.2, leading=8.0, textColor=SLATE, alignment=TA_CENTER)
+s_memo_hdr = ParagraphStyle("MemoHdr", fontName="DejaVu-Bold", fontSize=13.0, leading=15.5, textColor=colors.white)
+s_memo_meta = ParagraphStyle("MemoMeta", fontName="DejaVu", fontSize=7.3, leading=10.0, textColor=colors.HexColor("#E2E8F0"))
+s_callout = ParagraphStyle("CalloutX", fontName="DejaVu", fontSize=7.8, leading=10.8, textColor=NAVY)
+s_td = ParagraphStyle("TDX", fontName="DejaVu", fontSize=6.8, leading=8.6, textColor=NAVY)
+s_th = ParagraphStyle("THX", fontName="DejaVu-Bold", fontSize=6.8, leading=8.6, textColor=colors.white)
+s_code = ParagraphStyle("CodeX", fontName="DejaVuMono", fontSize=4.4, leading=5.15, textColor=NAVY)
 
 
 def make_table(data, col_widths, header_bg=NAVY, align_right_cols=None, font_size=7.4):
@@ -74,7 +87,8 @@ def make_table(data, col_widths, header_bg=NAVY, align_right_cols=None, font_siz
     cmds = [
         ("BACKGROUND", (0, 0), (-1, 0), header_bg),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("FONTNAME", (0, 0), (-1, 0), "DejaVu-Bold"),
+        ("FONTNAME", (0, 1), (-1, -1), "DejaVu"),
         ("FONTSIZE", (0, 0), (-1, -1), font_size),
         ("LEADING", (0, 0), (-1, -1), font_size + 2.4),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, LIGHT_BG]),
@@ -110,10 +124,10 @@ def add_footer(canvas, doc):
     canvas.setStrokeColor(BORDER)
     canvas.setLineWidth(0.5)
     canvas.line(1.8 * cm, 1.2 * cm, A4[0] - 1.8 * cm, 1.2 * cm)
-    canvas.setFont("Helvetica", 7.3)
+    canvas.setFont("DejaVu", 6.8)
     canvas.setFillColor(SLATE)
-    canvas.drawString(1.8 * cm, 0.8 * cm, "Zippto Night Owl Analysis · India AI Open Round 2 (Data Analyst Build)")
-    canvas.drawRightString(A4[0] - 1.8 * cm, 0.8 * cm, f"Page {doc.page}")
+    canvas.drawString(1.8 * cm, 0.8 * cm, "Zippto Night Owl · India AI Open Round 2  |  Live: zippto-night-owl-f822hczdzng5w2mhqckgzc.streamlit.app")
+    canvas.drawRightString(A4[0] - 1.8 * cm, 0.8 * cm, f"Page {doc.page} of 5")
     canvas.restoreState()
 
 
@@ -222,8 +236,8 @@ ev_rows = [
 story.append(make_table(ev_rows, [0.7 * cm, 3.6 * cm, 8.2 * cm, 4.9 * cm], header_bg=NAVY, font_size=7.4))
 story.append(Spacer(1, 0.22 * cm))
 
-story.append(Image(os.path.join(FIG_DIR, "fig2_city_night_margin.png"), width=13.5 * cm, height=5.8 * cm))
-story.append(Spacer(1, 0.1 * cm))
+story.append(Image(os.path.join(FIG_DIR, "fig2_city_night_margin.png"), width=11.6 * cm, height=4.4 * cm))
+story.append(Spacer(1, 0.06 * cm))
 
 story.append(Paragraph("Financial Bridge: Action Plan Impact Over Next 8 Weeks (Annualized Run-Rate ~INR 43.5L Swing)", s_h2))
 plan_rows = [
@@ -332,7 +346,7 @@ exp_rows = [
 story.append(make_table([[Paragraph(str(c), s_th if r == 0 else s_td) for c in row] for r, row in enumerate(exp_rows)],
                         [4.8 * cm, 2.0 * cm, 2.0 * cm, 2.0 * cm, 1.8 * cm, 2.8 * cm, 2.0 * cm], header_bg=BLUE, font_size=7.0))
 story.append(Spacer(1, 0.16 * cm))
-story.append(Image(os.path.join(FIG_DIR, "fig3_novelty_effect.png"), width=14.6 * cm, height=6.2 * cm))
+story.append(Image(os.path.join(FIG_DIR, "fig3_novelty_effect.png"), width=13.2 * cm, height=5.2 * cm))
 story.append(Paragraph(
     "<b>Why the experiment result could be wrong if read naively:</b> Quoting the 8-week average lift (+14.85%) hides a dramatic <b>novelty decay</b>: "
     "lift peaked at <b>+36.58% in Week 1</b>, dropped to <b>+12.04% by Week 3</b>, lost statistical significance in <b>Week 7 (+7.46%, p=0.062)</b>, "
@@ -387,11 +401,52 @@ story.append(make_table([[Paragraph(str(c), s_th if r == 0 else s_td) for c in r
 
 story.append(Spacer(1, 0.25 * cm))
 story.append(callout(
-    "<b>Reproducibility:</b> Raw data v1.1 → `scripts/build_pipeline.py` (DuckDB SQL + Python) → `data/processed/` → "
-    "`app.py` (Streamlit dashboard + Ask the Data chat) &amp; `reports/Zippto_Night_Owl_Report.pdf`. "
-    "All SQL queries live in `sql/01_clean_tables.sql`, `sql/02_answer_12_questions.sql`, and `sql/03_unit_economics.sql`.",
+    "<b>Live Links &amp; Reproducibility:</b> "
+    "Dashboard: <b>https://zippto-night-owl-f822hczdzng5w2mhqckgzc.streamlit.app/</b> &nbsp;|&nbsp; "
+    "Repo: <b>https://github.com/muhammadshazia18-cpu/zippto-night-owl</b><br/>"
+    "Pipeline: Raw v1.1 → scripts/build_pipeline.py (DuckDB SQL + Python) → data/processed/ → app.py (Streamlit + Ask the Data) &amp; reports/Zippto_Night_Owl_Report.pdf.",
     bg=LIGHT_BG, border_color=NAVY, width=W
 ))
+
+# ==========================================================
+# PAGE 5: APPENDIX — COMPLETE SQL QUERIES (Q1–Q12)
+# ==========================================================
+story.append(PageBreak())
+story.append(Paragraph("Appendix: Verified DuckDB SQL Queries (Q1–Q12, Matching Answer Table)", s_h1))
+story.append(Paragraph(
+    "Every answer in Section 3 (M3) is produced directly from these reproducible queries executed against the cleaned `fact_orders`, "
+    "`store_night_spine`, `orders_dedup`, `raw_orders`, and `experiment_assignment` tables (`sql/02_answer_12_questions.sql`).", s_small))
+
+sql_q12_path = os.path.join(BASE_DIR, "sql", "02_answer_12_questions.sql")
+with open(sql_q12_path, encoding="utf-8") as _f:
+    raw_sql_text = _f.read()
+
+# Split into two balanced columns (Q1-Q7 left, Q8-Q12 right)
+sql_blocks = [b.strip() for b in raw_sql_text.split("-- ====================") if b.strip()]
+def clean_block(b):
+    parts = b.split("====================")
+    title = parts[0].strip()
+    body = parts[1].strip() if len(parts) > 1 else ""
+    return f"-- {title}\n{body}"
+
+left_sql = "\n\n".join(clean_block(b) for b in sql_blocks[:7])
+right_sql = "\n\n".join(clean_block(b) for b in sql_blocks[7:])
+
+sql_tbl = Table(
+    [[Preformatted(left_sql, s_code), Preformatted(right_sql, s_code)]],
+    colWidths=[W * 0.495, W * 0.505]
+)
+sql_tbl.setStyle(TableStyle([
+    ("BACKGROUND", (0, 0), (-1, -1), LIGHT_BG),
+    ("BOX", (0, 0), (-1, -1), 0.6, BORDER),
+    ("LINEBEFORE", (1, 0), (1, -1), 0.6, BORDER),
+    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+    ("LEFTPADDING", (0, 0), (-1, -1), 5),
+    ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+    ("TOPPADDING", (0, 0), (-1, -1), 5),
+    ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+]))
+story.append(sql_tbl)
 
 doc.build(story, onFirstPage=add_footer, onLaterPages=add_footer)
 print("PDF report generated successfully:", PDF_PATH)

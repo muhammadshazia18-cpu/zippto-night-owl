@@ -25,7 +25,7 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .block-container { padding-top: 1.4rem; padding-bottom: 2rem; max-width: 1400px; }
+    .block-container { padding-top: 3.1rem; padding-bottom: 2rem; max-width: 1400px; }
     .hero-card {
         background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
         color: #FFFFFF;
@@ -33,15 +33,15 @@ st.markdown("""
         border-radius: 14px;
         margin-bottom: 1rem;
     }
-    .hero-card h1 { margin: 0; font-size: 1.7rem; font-weight: 700; color: #FFFFFF; }
-    .hero-card p { margin: 0.35rem 0 0 0; font-size: 0.95rem; color: #CBD5E1; }
+    .hero-card h1 { margin: 0; font-size: 1.65rem; font-weight: 700; color: #FFFFFF; }
+    .hero-card p { margin: 0.35rem 0 0 0; font-size: 0.92rem; color: #CBD5E1; }
     .verdict-pill {
         display: inline-block;
         background: #F59E0B;
         color: #0F172A;
         font-weight: 700;
-        font-size: 0.78rem;
-        padding: 0.2rem 0.65rem;
+        font-size: 0.76rem;
+        padding: 0.22rem 0.65rem;
         border-radius: 999px;
         margin-bottom: 0.45rem;
         letter-spacing: 0.03em;
@@ -50,10 +50,11 @@ st.markdown("""
         background-color: #F8FAFC;
         border: 1px solid #E2E8F0;
         border-radius: 10px;
-        padding: 0.75rem 0.9rem;
+        padding: 0.65rem 0.75rem;
     }
-    div[data-testid="stMetric"] label { color: #475569; font-weight: 600; font-size: 0.82rem; }
-    div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #0F172A; font-size: 1.38rem; font-weight: 700; }
+    div[data-testid="stMetric"] label { color: #475569; font-weight: 600; font-size: 0.78rem; }
+    div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #0F172A; font-size: 1.18rem; font-weight: 700; }
+    div[data-testid="stMetric"] div[data-testid="stMetricDelta"] { font-size: 0.72rem; }
     .callout-box {
         background: #EFF6FF;
         border-left: 4px solid #2563EB;
@@ -332,8 +333,8 @@ with tab_exec:
                 fig_wk.add_vline(x=9, line_dash="dash", line_color=AMBER, annotation_text="Night Launch")
             if metric_choice in ("CM / Order (₹)", "Total CM (₹)"):
                 fig_wk.add_hline(y=0, line_dash="dot", line_color=NAVY)
-            fig_wk.update_layout(height=360, margin=dict(t=45, b=20, l=10, r=10), legend_title_text="")
-            st.plotly_chart(fig_wk, width="stretch")
+            fig_wk.update_layout(height=360, margin=dict(t=55, b=20, l=10, r=10), legend_title_text="")
+            st.plotly_chart(fig_wk, width="stretch", config={"displayModeBar": False})
 
         with c_right:
             city_agg = filt.groupby(["city", "daypart"], as_index=False).agg(
@@ -350,8 +351,9 @@ with tab_exec:
                 title="Contribution Margin per Order by City & Daypart",
             )
             fig_city.add_hline(y=0, line_color=NAVY, line_width=1)
-            fig_city.update_layout(height=360, margin=dict(t=45, b=20, l=10, r=10), legend_title_text="")
-            st.plotly_chart(fig_city, width="stretch")
+            fig_city.update_layout(height=360, margin=dict(t=55, b=20, l=10, r=10), legend_title_text="", yaxis_range=[-68, 128])
+            fig_city.update_traces(textposition="outside", textfont_size=10)
+            st.plotly_chart(fig_city, width="stretch", config={"displayModeBar": False})
 
         # Interactive Drill-Down Section (Required by M5)
         st.markdown("### 🔎 Interactive Drill-Down (City → Hour Band → Store)")
@@ -427,8 +429,8 @@ with tab_ue:
                 decreasing={"marker": {"color": "#EF4444"}},
                 totals={"marker": {"color": color_end}},
             ))
-            fig_wf.update_layout(title=title, height=380, margin=dict(t=45, b=30, l=10, r=10), yaxis_title="₹ per Order")
-            st.plotly_chart(fig_wf, width="stretch")
+            fig_wf.update_layout(title=title, height=380, margin=dict(t=55, b=30, l=10, r=10), yaxis_title="₹ per Order")
+            st.plotly_chart(fig_wf, width="stretch", config={"displayModeBar": False})
 
     st.markdown("### City × Hour Band Margin Heatmap (Post-Launch)")
     ue_hm = D["ue_city_hb"].pivot(index="city", columns="hour_band", values="cm_per_order")
@@ -437,8 +439,8 @@ with tab_ue:
         aspect="auto", labels=dict(x="Hour Band (IST)", y="City", color="CM / Order (₹)"),
         title="Contribution Margin per Order (₹) — Every City Is Profitable During Day, Only Low-Density Nights Bleed"
     )
-    fig_hm.update_layout(height=300, margin=dict(t=45, b=20))
-    st.plotly_chart(fig_hm, width="stretch")
+    fig_hm.update_layout(height=300, margin=dict(t=55, b=20))
+    st.plotly_chart(fig_hm, width="stretch", config={"displayModeBar": False})
 
     c1, c2 = st.columns([1.2, 1])
     with c1:
@@ -461,7 +463,7 @@ with tab_ue:
             yaxis2=dict(title="Orders", overlaying="y", side="right", showgrid=False),
             height=350, legend=dict(orientation="h", y=1.08),
         )
-        st.plotly_chart(fig_hr, width="stretch")
+        st.plotly_chart(fig_hr, width="stretch", config={"displayModeBar": False})
 
     with c2:
         st.markdown("#### What-If: Restore ₹25 Night Delivery Fee")
@@ -549,7 +551,7 @@ with tab_exp:
         yaxis=dict(title="Free Delivery vs Control Lift (%)"),
         height=390,
     )
-    st.plotly_chart(fig_nov, width="stretch")
+    st.plotly_chart(fig_nov, width="stretch", config={"displayModeBar": False})
 
     col_a, col_b = st.columns([1.3, 1])
     with col_a:
@@ -616,7 +618,7 @@ with tab_fc:
         title="Daily Night Orders History & 28-Day Forecast with Prediction Intervals",
         yaxis_title="Night Orders / Day", height=400, legend=dict(orientation="h", y=1.08),
     )
-    st.plotly_chart(fig_fc, width="stretch")
+    st.plotly_chart(fig_fc, width="stretch", config={"displayModeBar": False})
 
     fc1, fc2 = st.columns(2)
     with fc1:
